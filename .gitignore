@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+
+# DynamoDB Local
+DynamoDBLocal_lib/
+DynamoDBLocal.jar
+*.db
+
+# OS files
+.DS_Store
+
+# Kubernetes local files
+*.local.yaml
+
+# Logs
+logs/
+*.log

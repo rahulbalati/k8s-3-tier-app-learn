@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple 3 Tier App</title>
+</head>
+<body>
+  <h2>Enter a message</h2>
+
+  <input type="text" id="messageInput" />
+  <button onclick="submitMessage()">Submit</button>
+
+  <h3>Messages</h3>
+  <ul id="messages"></ul>
+
+  <script>
+    async function submitMessage() {
+      const text = document.getElementById("messageInput").value;
+
+      await fetch("/api/message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+
+      document.getElementById("messageInput").value = "";
+      loadMessages();
+    }
+
+    async function loadMessages() {
+      const res = await fetch("/api/messages");
+      const data = await res.json();
+
+      const list = document.getElementById("messages");
+      list.innerHTML = "";
+
+      data.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = item.text;
+        list.appendChild(li);
+      });
+    }
+
+    loadMessages();
+  </script>
+</body>
+</html>
